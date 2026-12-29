@@ -177,6 +177,107 @@ dialog.lb button{border-color:#ececea;color:#ececea}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+.asm-view{position:relative;background:var(--plane);overflow:hidden}
+.asm canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.asm canvas:active{cursor:grabbing}
+.asm-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.asm-lines line{stroke:var(--ink);stroke-width:1.5}
+.asm-lines circle{fill:var(--ink)}
+.asm-labels{position:absolute;inset:0;pointer-events:none}
+.asm-labels span{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);padding:3px 9px;font-weight:500;font-size:17px;line-height:1.25;max-width:42%}
+.asm-msg{position:absolute;left:14px;top:10px;margin:0}
+.asm-msg:empty{display:none}
+.asm .ctrl{margin:12px 0 0}
+.asm .ctrl input{flex:1 1 180px;width:auto}
+@media(max-width:600px){.asm canvas{max-height:72vh}.asm-labels span{font-size:14px;padding:2px 6px;max-width:37%}}
+.hbars{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.takeaway{font-size:19px;line-height:1.35;font-weight:500;margin:0 0 16px;max-width:52ch}
+.hbars .panel{background:var(--plane);padding:16px}
+.hbars h3{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.hbars .panel>p{margin:0 0 12px;font-size:15px}
+.hbars ul{list-style:none;margin:0;padding:0}
+.hbars .rows li{margin-top:10px;font-size:15px;line-height:1.35}
+.hbars .line{display:flex;align-items:center;gap:8px;margin-top:3px}
+.hbars .bar{flex:0 0 auto;height:16px;background:var(--ink);width:calc((100% - 5.5em)*var(--f))}
+.hbars .bar.mute{background:var(--mute);opacity:.62}
+.hbars .bar.accent{background:var(--accent);outline:1px solid var(--ink)}
+.hbars .bar.hatch{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 6px);border:1.5px solid var(--ink)}
+.hbars .bar.cut{clip-path:polygon(0 0,86% 0,82% 100%,0 100%,0 0,89% 0,100% 0,100% 100%,85% 100%,89% 0)}
+.hbars .bar.wait{flex:1 1 auto;width:auto;background:none;border:1.5px dashed var(--mute)}
+.hbars .compact .rows li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 8px;margin-top:5px;align-items:center}
+.hbars .compact .line{margin:0}
+.hbars .compact .bar{width:calc((100% - 3.2em)*var(--f))}
+.hbars .compact .note{grid-column:2}
+.hbars .v{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbars .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 10px}
+.hbars .key i{display:inline-block;width:14px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--ink)}
+.hbars .key i.mute{background:var(--mute);opacity:.62}.hbars .key i.hatch{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 6px);outline:1px solid var(--ink)}.hbars .key i.accent{background:var(--accent)}
+.fine{list-style:none;margin:14px 0 0;padding:0;font-size:15px;line-height:1.45}
+.fine li{margin-top:8px;max-width:70ch}
+@media(min-width:860px){.hbars .panels{grid-template-columns:repeat(6,minmax(0,1fr))}.hbars .panel{grid-column:span 2}.hbars .panel:first-child{grid-column:1/-1}}
+.hbars .panels{display:grid;gap:16px}
+.lanes{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.takeaway{font-size:19px;line-height:1.35;font-weight:500;margin:0 0 16px;max-width:52ch}
+.lanes .lane{background:var(--plane);padding:14px}
+.lanes h3{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.lanes .path{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:4px;align-items:stretch}
+.lanes .place{background:var(--bg);border:1.5px solid var(--ink);padding:10px 8px;font-size:15px;line-height:1.3;text-align:center}
+.lanes .place>svg{width:30px;height:30px;margin:0 auto 4px}
+.lanes .place>b{display:block;font-weight:500;margin-bottom:8px}
+.lanes .part{padding:7px 4px;border:1px solid var(--line)}
+.lanes .part+.part{margin-top:18px;position:relative}
+.lanes .part+.part::before{content:"↓";position:absolute;top:-19px;left:0;right:0;line-height:18px;color:var(--mute)}
+.lanes .part.ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lanes .part.accent{background:var(--accent);color:var(--on-accent);border-color:var(--on-accent)}
+.lanes .part span{display:block;font-size:13px}
+.lanes .send{align-self:center;text-align:center;font-size:14px;line-height:1.2}
+.lanes .send svg{width:100%;height:14px}
+.lanes .note{margin-top:10px;color:var(--ink)}
+.fine{list-style:none;margin:14px 0 0;padding:0;font-size:15px;line-height:1.45}
+.fine li{margin-top:8px;max-width:70ch}
+@media(min-width:860px){.lanes{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+.scn-view{position:relative;background:var(--plane);overflow:hidden}
+.scn canvas{display:block;width:100%;touch-action:none;cursor:grab}
+.scn canvas:active{cursor:grabbing}
+.scn-labels{position:absolute;inset:0;pointer-events:none}
+.scn-labels span{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);padding:2px 8px;font-weight:500;font-size:15px;line-height:1.3;white-space:nowrap}
+.scn-labels i{position:absolute;left:0;top:0;width:1.5px;background:var(--ink);transform-origin:0 0}
+.scn-msg{position:absolute;left:14px;top:10px;margin:0}
+.scn-msg:empty{display:none}
+.scn-vnote{margin:8px 0 12px}
+.scn-cap{display:flex;flex-direction:column;gap:2px;min-height:84px;padding:14px 0 4px}
+.scn-name{font-size:19px;font-weight:500}
+.scn .ctrl{margin:12px 0 0}
+.scn .ctrl input{flex:1 1 180px;width:auto}
+.scn-steps button.now{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.scn canvas{max-height:58vh}.scn-labels span{font-size:13px;padding:1px 6px}.scn-cap{min-height:128px}}
+.scn .ctrl+.note{margin-top:14px}
+.takeaway{font-size:19px;line-height:1.35;font-weight:500;margin:0 0 16px;max-width:52ch}
+.score ul{list-style:none;margin:0;padding:0}
+.score .totals{background:var(--plane);padding:16px;margin-bottom:8px}
+.score .totals h3{margin:0}
+.score .totals li{margin-top:10px;font-size:15px;line-height:1.35}
+.score .line{display:flex;align-items:center;gap:10px;margin-top:3px}
+.score .track{flex:1 1 auto;height:16px;background:var(--bg);position:relative;border:1px solid var(--line)}
+.score .track i{position:absolute;top:0;bottom:0;left:var(--a);width:var(--w)}
+.score .track .known{background:var(--ink)}
+.score .track .maybe{background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 6px)}
+.score .line b{flex:0 0 4em;font-weight:500;font-size:18px;font-variant-numeric:tabular-nums}
+.score .crit{border-top:1.5px solid var(--ink);padding:12px 0 4px;margin-top:14px}
+.score .crit h3{margin:0 0 4px}
+.score .crit li{display:grid;grid-template-columns:minmax(0,1fr) auto 62px;gap:2px 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35;align-content:start}
+.score .crit li:last-child{border-bottom:0}
+.score .crit li>b{font-weight:500}
+.score .crit .tag{align-self:start}
+.score .m{display:flex;justify-content:flex-end;gap:4px;align-items:center;font-variant-numeric:tabular-nums}
+.score .m i{width:14px;height:14px;border:1.5px solid var(--ink)}
+.score .m i.on{background:var(--ink)}
+.score .m i.half{background:linear-gradient(135deg,var(--ink) 50%,transparent 50%)}
+.score .m span{min-width:1.6em;text-align:right;font-weight:500}
+.score .why{grid-column:1/-1;color:var(--mute)}
+.fine{list-style:none;margin:14px 0 0;padding:0;font-size:15px;line-height:1.45}
+.fine li{margin-top:8px;max-width:70ch}
+@media(min-width:860px){.score .crit ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 24px}.score .crit li{border-bottom:0;grid-template-columns:minmax(0,1fr) auto}.score .crit li>b{grid-column:1/-1}.score .crit .tag,.score .crit li>span{justify-self:start}}
 .stl-view{background:var(--plane);padding:0}
 .stl canvas{width:100%;touch-action:none;cursor:grab}
 .stl canvas:active{cursor:grabbing}
@@ -210,6 +311,11 @@ dialog.lb button{border-color:#ececea;color:#ececea}
 <section class="block"><h2>Bar chart</h2><div class="chart" data-kit="chart"><script type="application/json">{"kind": "bar", "labels": ["Cube", "Tray", "Box"], "series": [{"name": "Minutes", "values": [6.5, 13.6, 24.2]}], "unit": "min", "highlight": 1}</script><div class="plot" style="min-height:260px"></div></div></section>
 <section class="block"><h2>Line chart</h2><div class="chart" data-kit="chart"><script type="application/json">{"kind": "line", "labels": ["0", "5", "10", "15", "20"], "series": [{"name": "Actual", "values": [0, 22, 45, 80, 100]}, {"name": "Estimate", "values": [0, 25, 50, 75, 100], "color": "mute", "dashed": true}], "unit": "%"}</script><div class="plot" style="min-height:260px"></div><ul class="legend"><li><i style="background:var(--ink)"></i>Actual</li><li><i style="background:var(--mute)"></i>Estimate</li></ul></div></section>
 <section class="block"><h2>3D model (stl-viewer add-on)</h2><div class="stl" data-kit="stl"><script type="application/json">{"b64": "YXJ0aWZhY3Qta2l0IHRlc3QgdHJheSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAADwQQAAoEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAACgQQAAAAAAAPBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA8EEAAAAAAAAAQAAA8EEAAKBBAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAADwQQAAoEEAAABAAAAAAAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAAAAAPBBAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAAAAAAAAoEEAAABAAADwQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAACgQQAAAAAAAPBBAACgQQAAAEAAAPBBAACgQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAKBBAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAABAAAAAAAAAoEEAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAAAAAPBBAACgQQAAAAAAAPBBAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAAAAA8EEAAKBBAAAAQAAA8EEAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAoEEAAABAAAAAQAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAACgQQAAAEAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQQAAAEAAAAAAAABAQQAAAEAAAKBBAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBBAAAAQAAAoEEAAEBBAAAAAAAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAABAAAAAAAAAQEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAABAQQAAAAAAAAAAAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAABAAAAAAAAAoEEAAEBBAAAAQAAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAAAAAACgQQAAAEAAAABAAACgQQAAQEEAAABAAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAABAQQAAAAAAAKBBAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAoEEAAEBBAAAAAAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAABAAACgQQAAAEAAAABAAACgQQAAQEEAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAEAAAKBBAABAQQAAAEAAAAAAAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAABAAADgQQAAoEEAAABAAADwQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAOBBAAAAAAAAAEAAAPBBAACgQQAAAEAAAPBBAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAABAQQAA8EEAAAAAAABAQQAA8EEAAKBBAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAEBBAADwQQAAoEEAAEBBAADgQQAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAOBBAAAAAAAAAEAAAPBBAAAAAAAAAEAAAPBBAAAAAAAAQEEAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAAAAQAAA8EEAAAAAAABAQQAA4EEAAAAAAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAoEEAAABAAADgQQAAoEEAAEBBAADwQQAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAOBBAACgQQAAAEAAAPBBAACgQQAAQEEAAPBBAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAAAAQAAA4EEAAAAAAABAQQAA4EEAAKBBAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAABAAADgQQAAoEEAAEBBAADgQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAEAAAPBBAACgQQAAAEAAAPBBAACgQQAAQEEAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAQAAA8EEAAKBBAABAQQAA8EEAAAAAAABAQQAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAABAAAAAQQAAYEEAAABAAAAgQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAABBAADAQAAAAEAAACBBAABgQQAAAEAAACBBAADAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAADAQAAAIEEAAMBAAADAQAAAIEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAMBAAAAgQQAAYEEAAMBAAAAAQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAABBAADAQAAAAEAAACBBAADAQAAAAEAAACBBAADAQAAAwEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAAAAQAAAIEEAAMBAAADAQAAAAEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAYEEAAABAAAAAQQAAYEEAAMBAAAAgQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAABBAABgQQAAAEAAACBBAABgQQAAwEAAACBBAABgQQAAAEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAAAAQAAAAEEAAMBAAADAQAAAAEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAABAAAAAQQAAYEEAAMBAAAAAQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAACBBAADAQAAAAEAAACBBAABgQQAAAEAAACBBAABgQQAAwEAAAAAAAAAAAAAAAAAAAAAAIEEAAMBAAAAAQAAAIEEAAGBBAADAQAAAIEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAABAAACQQQAAYEEAAABAAACgQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAJBBAADAQAAAAEAAAKBBAABgQQAAAEAAAKBBAADAQAAAAEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAADAQAAAoEEAAMBAAADAQAAAoEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAMBAAACgQQAAYEEAAMBAAACQQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAJBBAADAQAAAAEAAAKBBAADAQAAAAEAAAKBBAADAQAAAwEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAAAAQAAAoEEAAMBAAADAQAAAkEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAYEEAAABAAACQQQAAYEEAAMBAAACgQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAJBBAABgQQAAAEAAAKBBAABgQQAAwEAAAKBBAABgQQAAAEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAAAAQAAAkEEAAMBAAADAQAAAkEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAABAAACQQQAAYEEAAMBAAACQQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAKBBAADAQAAAAEAAAKBBAABgQQAAAEAAAKBBAABgQQAAwEAAAAAAAAAAAAAAAAAAAAAAoEEAAMBAAAAAQAAAoEEAAGBBAADAQAAAoEEAAMBAAADAQAAA", "name": "test.stl", "label": "3D view of test.stl"}</script><div class="stl-view"><canvas style="height:340px" tabindex="0" role="img" aria-label="3D view of test.stl. Drag to turn, scroll or pinch to zoom, arrow keys also work."></canvas></div><div class="ctrl"><button type="button" data-stl="reset">Reset view</button><button type="button" data-stl="in" aria-label="Zoom in">+</button><button type="button" data-stl="out" aria-label="Zoom out">−</button><span class="stl-info note" aria-live="polite">Loading the model…</span></div></div></section>
+<section class="block"><h2>Take-apart model (assembly-viewer add-on)</h2><div class="asm" data-kit="assembly"><script type="application/json">{"parts": [{"b64": "YXJ0aWZhY3Qta2l0IHRlc3QgdHJheSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAADwQQAAoEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAACgQQAAAAAAAPBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA8EEAAAAAAAAAQAAA8EEAAKBBAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAADwQQAAoEEAAABAAAAAAAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAAAAAPBBAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAAAAAAAAoEEAAABAAADwQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAACgQQAAAAAAAPBBAACgQQAAAEAAAPBBAACgQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAKBBAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAABAAAAAAAAAoEEAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAAAAAPBBAACgQQAAAAAAAPBBAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAAAAA8EEAAKBBAAAAQAAA8EEAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAoEEAAABAAAAAQAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAACgQQAAAEAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQQAAAEAAAAAAAABAQQAAAEAAAKBBAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBBAAAAQAAAoEEAAEBBAAAAAAAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAABAAAAAAAAAQEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAABAQQAAAAAAAAAAAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAABAAAAAAAAAoEEAAEBBAAAAQAAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAAAAAACgQQAAAEAAAABAAACgQQAAQEEAAABAAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAABAQQAAAAAAAKBBAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAoEEAAEBBAAAAAAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAABAAACgQQAAAEAAAABAAACgQQAAQEEAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAEAAAKBBAABAQQAAAEAAAAAAAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAABAAADgQQAAoEEAAABAAADwQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAOBBAAAAAAAAAEAAAPBBAACgQQAAAEAAAPBBAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAABAQQAA8EEAAAAAAABAQQAA8EEAAKBBAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAEBBAADwQQAAoEEAAEBBAADgQQAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAOBBAAAAAAAAAEAAAPBBAAAAAAAAAEAAAPBBAAAAAAAAQEEAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAAAAQAAA8EEAAAAAAABAQQAA4EEAAAAAAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAoEEAAABAAADgQQAAoEEAAEBBAADwQQAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAOBBAACgQQAAAEAAAPBBAACgQQAAQEEAAPBBAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAAAAQAAA4EEAAAAAAABAQQAA4EEAAKBBAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAABAAADgQQAAoEEAAEBBAADgQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAEAAAPBBAACgQQAAAEAAAPBBAACgQQAAQEEAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAQAAA8EEAAKBBAABAQQAA8EEAAAAAAABAQQAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAABAAAAAQQAAYEEAAABAAAAgQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAABBAADAQAAAAEAAACBBAABgQQAAAEAAACBBAADAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAADAQAAAIEEAAMBAAADAQAAAIEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAMBAAAAgQQAAYEEAAMBAAAAAQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAABBAADAQAAAAEAAACBBAADAQAAAAEAAACBBAADAQAAAwEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAAAAQAAAIEEAAMBAAADAQAAAAEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAYEEAAABAAAAAQQAAYEEAAMBAAAAgQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAABBAABgQQAAAEAAACBBAABgQQAAwEAAACBBAABgQQAAAEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAAAAQAAAAEEAAMBAAADAQAAAAEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAABAAAAAQQAAYEEAAMBAAAAAQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAACBBAADAQAAAAEAAACBBAABgQQAAAEAAACBBAABgQQAAwEAAAAAAAAAAAAAAAAAAAAAAIEEAAMBAAAAAQAAAIEEAAGBBAADAQAAAIEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAABAAACQQQAAYEEAAABAAACgQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAJBBAADAQAAAAEAAAKBBAABgQQAAAEAAAKBBAADAQAAAAEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAADAQAAAoEEAAMBAAADAQAAAoEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAMBAAACgQQAAYEEAAMBAAACQQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAJBBAADAQAAAAEAAAKBBAADAQAAAAEAAAKBBAADAQAAAwEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAAAAQAAAoEEAAMBAAADAQAAAkEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAYEEAAABAAACQQQAAYEEAAMBAAACgQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAJBBAABgQQAAAEAAAKBBAABgQQAAwEAAAKBBAABgQQAAAEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAAAAQAAAkEEAAMBAAADAQAAAkEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAABAAACQQQAAYEEAAMBAAACQQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAKBBAADAQAAAAEAAAKBBAABgQQAAAEAAAKBBAABgQQAAwEAAAAAAAAAAAAAAAAAAAAAAoEEAAMBAAAAAQAAAoEEAAGBBAADAQAAAoEEAAMBAAADAQAAA", "label": "Lower part", "color": "#5f7585", "lift": 0.0}, {"b64": "YXJ0aWZhY3Qta2l0IHRlc3QgdHJheSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAADwQQAAoEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAACgQQAAAAAAAPBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA8EEAAAAAAAAAQAAA8EEAAKBBAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAADwQQAAoEEAAABAAAAAAAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAAAAAPBBAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAAAAAAAAoEEAAABAAADwQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAACgQQAAAAAAAPBBAACgQQAAAEAAAPBBAACgQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAKBBAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAABAAAAAAAAAoEEAAAAAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAAAAAPBBAACgQQAAAAAAAPBBAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAAAAA8EEAAKBBAAAAQAAA8EEAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAoEEAAABAAAAAQAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAACgQQAAAEAAAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQQAAAEAAAAAAAABAQQAAAEAAAKBBAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBBAAAAQAAAoEEAAEBBAAAAAAAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAABAAAAAAAAAQEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAABAQQAAAAAAAAAAAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAABAAAAAAAAAoEEAAEBBAAAAQAAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAAAAAACgQQAAAEAAAABAAACgQQAAQEEAAABAAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAABAQQAAAAAAAKBBAABAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAoEEAAEBBAAAAAAAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAABAAACgQQAAAEAAAABAAACgQQAAQEEAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAEAAAKBBAABAQQAAAEAAAAAAAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAABAAADgQQAAoEEAAABAAADwQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAOBBAAAAAAAAAEAAAPBBAACgQQAAAEAAAPBBAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAABAQQAA8EEAAAAAAABAQQAA8EEAAKBBAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAEBBAADwQQAAoEEAAEBBAADgQQAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAOBBAAAAAAAAAEAAAPBBAAAAAAAAAEAAAPBBAAAAAAAAQEEAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAAAAQAAA8EEAAAAAAABAQQAA4EEAAAAAAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAoEEAAABAAADgQQAAoEEAAEBBAADwQQAAoEEAAEBBAAAAAAAAAAAAAAAAAAAAAOBBAACgQQAAAEAAAPBBAACgQQAAQEEAAPBBAACgQQAAAEAAAAAAAAAAAAAAAAAAAAAA4EEAAAAAAAAAQAAA4EEAAAAAAABAQQAA4EEAAKBBAABAQQAAAAAAAAAAAAAAAAAAAADgQQAAAAAAAABAAADgQQAAoEEAAEBBAADgQQAAoEEAAABAAAAAAAAAAAAAAAAAAAAAAPBBAAAAAAAAAEAAAPBBAACgQQAAAEAAAPBBAACgQQAAQEEAAAAAAAAAAAAAAAAAAAAA8EEAAAAAAAAAQAAA8EEAAKBBAABAQQAA8EEAAAAAAABAQQAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAABAAAAAQQAAYEEAAABAAAAgQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAABBAADAQAAAAEAAACBBAABgQQAAAEAAACBBAADAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAADAQAAAIEEAAMBAAADAQAAAIEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAMBAAAAgQQAAYEEAAMBAAAAAQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAABBAADAQAAAAEAAACBBAADAQAAAAEAAACBBAADAQAAAwEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAAAAQAAAIEEAAMBAAADAQAAAAEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAYEEAAABAAAAAQQAAYEEAAMBAAAAgQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAABBAABgQQAAAEAAACBBAABgQQAAwEAAACBBAABgQQAAAEAAAAAAAAAAAAAAAAAAAAAAAEEAAMBAAAAAQAAAAEEAAMBAAADAQAAAAEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAAAAQQAAwEAAAABAAAAAQQAAYEEAAMBAAAAAQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAACBBAADAQAAAAEAAACBBAABgQQAAAEAAACBBAABgQQAAwEAAAAAAAAAAAAAAAAAAAAAAIEEAAMBAAAAAQAAAIEEAAGBBAADAQAAAIEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAABAAACQQQAAYEEAAABAAACgQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAJBBAADAQAAAAEAAAKBBAABgQQAAAEAAAKBBAADAQAAAAEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAADAQAAAoEEAAMBAAADAQAAAoEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAMBAAACgQQAAYEEAAMBAAACQQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAJBBAADAQAAAAEAAAKBBAADAQAAAAEAAAKBBAADAQAAAwEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAAAAQAAAoEEAAMBAAADAQAAAkEEAAMBAAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAYEEAAABAAACQQQAAYEEAAMBAAACgQQAAYEEAAMBAAAAAAAAAAAAAAAAAAAAAAJBBAABgQQAAAEAAAKBBAABgQQAAwEAAAKBBAABgQQAAAEAAAAAAAAAAAAAAAAAAAAAAkEEAAMBAAAAAQAAAkEEAAMBAAADAQAAAkEEAAGBBAADAQAAAAAAAAAAAAAAAAAAAAACQQQAAwEAAAABAAACQQQAAYEEAAMBAAACQQQAAYEEAAABAAAAAAAAAAAAAAAAAAAAAAKBBAADAQAAAAEAAAKBBAABgQQAAAEAAAKBBAABgQQAAwEAAAAAAAAAAAAAAAAAAAAAAoEEAAMBAAAAAQAAAoEEAAGBBAADAQAAAoEEAAMBAAADAQAAA", "label": "Upper part", "color": "#8fdcc4", "lift": 40.0}], "start": 100, "yaw": 145.0, "elev": 28.0}</script><div class="asm-view"><canvas style="height:420px" tabindex="0" role="img" aria-label="3D view of the assembly. Drag to turn, pinch or use the buttons to zoom, arrow keys also work."></canvas><svg class="asm-lines" aria-hidden="true"></svg><div class="asm-labels"></div><p class="asm-msg note" aria-live="polite">Loading the model…</p></div><div class="ctrl"><button type="button" class="accent" data-asm="toggle">Take it apart</button><input type="range" min="0" max="100" value="100" aria-label="How far apart"><button type="button" data-asm="reset">Reset view</button><button type="button" data-asm="in" aria-label="Zoom in">+</button><button type="button" data-asm="out" aria-label="Zoom out">−</button></div></div></section>
+<section class="block"><h2>3D animation in steps (scene-player add-on)</h2><div class="scn" data-kit="scene"><script type="application/json">{"groups": {"lid": {"pivot": [0, 0, 24]}}, "parts": [{"shape": "box", "min": [-30, -20, 0], "max": [30, 20, 22], "r": 5, "axis": 2, "color": "#5f7585"}, {"shape": "box", "group": "lid", "min": [-31, -21, 22], "max": [31, 21, 26], "r": 6, "axis": 2, "color": "#e8b21a"}], "steps": [{"name": "Hold it above", "seconds": 2, "caption": "Keep the lid level.", "view": {"at": [0, 0, 30], "yaw": 30, "elev": 25, "dist": 260}}, {"name": "Lower it", "seconds": 2, "caption": "Lower it until it sits flat.", "view": {"at": [0, 0, 15], "yaw": 50, "elev": 20, "dist": 200}}], "tracks": [{"group": "lid", "keys": [[0, [0, 0, 50], [0, 25, 0]], [1, [0, 0, 30], [0, 0, 0]], [1.8, [0, 0, 0]]]}], "labels": [{"text": "Lid", "group": "lid", "at": [31, 0, 24]}], "views": [{"name": "Front", "at": [0, 0, 20], "yaw": 0, "elev": 8, "dist": 230}, {"name": "Top", "at": [0, 0, 20], "yaw": 0, "elev": 89, "dist": 230}], "variants": []}</script><div class="scn-view"><canvas style="height:420px" tabindex="0" role="img" aria-label="Animated 3D scene. Drag to turn, Shift-drag to pan, plus and minus to zoom; arrow keys also work."></canvas><div class="scn-labels" aria-hidden="true"></div><p class="scn-msg note" aria-live="polite">Loading the scene…</p></div><div class="scn-cap" aria-live="polite"><b class="scn-name"></b><span class="scn-text"></span></div><div class="ctrl"><button type="button" class="accent" data-scn="play">Play</button><input type="range" min="0" max="1000" value="0" aria-label="Position in the animation"><button type="button" data-scn="speed" aria-label="Speed: normal">1×</button></div><div class="ctrl scn-steps" role="group" aria-label="Steps"><button type="button" data-step="0"><b>1</b> Hold it above</button><button type="button" data-step="1"><b>2</b> Lower it</button></div><div class="ctrl" role="group" aria-label="View"><button type="button" data-view="0">Front</button><button type="button" data-view="1">Top</button><button type="button" data-scn="in" aria-label="Zoom in">+</button><button type="button" data-scn="out" aria-label="Zoom out">−</button><button type="button" data-scn="follow" aria-pressed="true">Follow the steps</button></div></div></section>
+<section class="block"><h2>Horizontal bars (hbars add-on)</h2><div class="hbars"><p class="takeaway">The tray is quickest.</p><div class="panels"><div class="panel"><h3>Print time <span class="tag">measured</span></h3><ul class="rows"><li><div>Tray </div><div class="line"><span class="bar ink" style="--f:0.4533"></span><span class="v">13.6 min</span></div></li><li><div>Old box </div><div class="line"><span class="bar mute cut" style="--f:1.0000"></span></div><div class="note">95 min</div></li><li><div>New box </div><div class="line"><span class="bar wait"></span><span class="v">⏳ being measured</span></div></li></ul></div></div></div><ul class="fine"><li><span class="tag">judgement</span> One print each.</li></ul></section>
+<section class="block"><h2>Where the work happens (lanes add-on)</h2><p class="takeaway">The slicing happens on the computer.</p><div class="lanes"><div class="lane"><h3>Today <span class="tag">measured</span></h3><div class="path"><div class="place"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="8" y="2.5" width="14" height="25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 24h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>Phone</b><div class="part ">Pick a model</div></div><div class="send">file<svg viewBox="0 0 46 14" aria-hidden="true"><path d="M2 7h40M36 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="place"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="6" width="20" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 24h27" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>Computer</b><div class="part ink">Slicer<span>works here</span></div></div></div></div></div></section>
+<section class="block"><h2>Scorecard (scorecard add-on)</h2><div class="score"><p class="takeaway">The tray wins so far.</p><div class="totals"><h3>Total out of 4</h3><p class="note">Solid is known. Striped is still unknown.</p><ul><li>Tray<div class="line"><div class="track"><i class="known" style="--a:0%;--w:50%"></i><i class="maybe" style="--a:50%;--w:50%"></i></div><b>2–4</b></div></li><li>Box<div class="line"><div class="track"><i class="known" style="--a:0%;--w:0%"></i><i class="maybe" style="--a:0%;--w:75%"></i></div><b>0–3</b></div></li></ul></div><div class="crit"><h3>Speed</h3><ul style="--n:2"><li><b>Tray</b><span class="tag">measured</span><div class="m"><i class="on"></i><i class="on"></i><span>2</span></div><div class="why">14 minutes</div></li><li><b>Box</b><span class="tag">judgement</span><div class="m"><i class="half"></i><i class=""></i><span>0–1</span></div></li></ul></div><div class="crit"><h3>Strength</h3><ul style="--n:2"><li><b>Tray</b><span></span><div class="m"><span>⏳</span></div></li><li><b>Box</b><span class="tag">not published</span><div class="m"><span>?</span></div></li></ul></div></div></section>
 <section class="block"><h2>Links</h2><ul class="links"><li><a href="print-report.html">Print report example</a></li><li><a href="plan.html">Plan example</a></li></ul></section>
 <section class="band"><h2>Band</h2><p>A full-width concrete band for a section that should stand apart.</p></section>
 </main>
@@ -386,6 +492,255 @@ const Kit = window.Kit = {
     }
   }
 };
+}
+</script>
+<script>/* assembly-viewer: several binary STL parts, one colour each, lifted apart by a slider; labels with leader lines. No libraries. */
+{
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
+const ident = () => { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; };
+const trans = (x, y, z) => { const m = ident(); m[12] = x; m[13] = y; m[14] = z; return m; };
+const rotX = a => { const m = ident(), c = Math.cos(a), s = Math.sin(a); m[5] = c; m[6] = s; m[9] = -s; m[10] = c; return m; };
+const rotZ = a => { const m = ident(), c = Math.cos(a), s = Math.sin(a); m[0] = c; m[1] = s; m[4] = -s; m[5] = c; return m; };
+const persp = (fov, asp, n, f) => { const t = 1 / Math.tan(fov / 2), m = new Float32Array(16);
+  m[0] = t / asp; m[5] = t; m[10] = (f + n) / (n - f); m[11] = -1; m[14] = 2 * f * n / (n - f); return m; };
+const VS = `attribute vec3 p;attribute vec3 n;uniform mat4 mv;uniform mat4 pr;varying vec3 vn;
+void main(){vn=(mv*vec4(n,0.)).xyz;gl_Position=pr*mv*vec4(p,1.);}`;
+const FS = `precision mediump float;varying vec3 vn;uniform vec3 col;
+void main(){vec3 N=normalize(vn);if(!gl_FrontFacing)N=-N;float d=max(dot(N,normalize(vec3(-.35,.6,1.))),0.);
+gl_FragColor=vec4(min(col*(.42+.72*d),1.),1.);}`;
+
+function parse(b64) {
+  const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  const dv = new DataView(u.buffer), n = dv.getUint32(80, true);
+  if (84 + n * 50 !== u.length) throw new Error('not a binary STL');
+  const pos = new Float32Array(n * 9), nrm = new Float32Array(n * 9), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < n; i++) {
+    const q = i * 9; for (let j = 0; j < 9; j++) { const v = pos[q + j] = dv.getFloat32(96 + i * 50 + j * 4, true), c = j % 3; if (v < lo[c]) lo[c] = v; if (v > hi[c]) hi[c] = v; }
+    const a = [0, 1, 2].map(k => pos[q + 3 + k] - pos[q + k]), b = [0, 1, 2].map(k => pos[q + 6 + k] - pos[q + k]);
+    const c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...c) || 1;
+    for (let j = 0; j < 9; j++) nrm[q + j] = c[j % 3] / l;
+  }
+  return { pos, nrm, lo, hi };
+}
+
+Kit.register('assembly', el => {
+  const d = Kit.data(el), canvas = el.querySelector('canvas'), msg = el.querySelector('.asm-msg'), svg = el.querySelector('svg'), box = el.querySelector('.asm-labels');
+  const slider = el.querySelector('input'), toggle = el.querySelector('[data-asm=toggle]');
+  const gl = canvas.getContext('webgl', { antialias: true });
+  if (!gl) { msg.textContent = 'This browser cannot show 3D. See the picture below.'; return; }
+  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+  const U = n => gl.getUniformLocation(prog, n), uMv = U('mv'), uPr = U('pr'), uCol = U('col'), aP = gl.getAttribLocation(prog, 'p'), aN = gl.getAttribLocation(prog, 'n');
+  gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aN);
+  let parts = [], open = d.start / 100, yaw, elev, zoom, queued = false, anim = 0;
+  const buf = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+  try {
+    parts = d.parts.map(p => { const m = parse(p.b64); p.b64 = null;
+      const part = { ...m, p: buf(m.pos), n: buf(m.nrm), count: m.pos.length / 3, lift: p.lift, col: [1, 3, 5].map(i => parseInt(p.color.slice(i, i + 2), 16) / 255) };
+      if (p.label) { part.tag = document.createElement('span'); part.tag.textContent = p.label; box.append(part.tag);
+        part.line = Kit.svgEl('line', {}); part.dot = Kit.svgEl('circle', { r: 4 }); svg.append(part.line, part.dot); }
+      m.pos = m.nrm = null; return part; });
+    msg.textContent = '';
+  } catch (e) { msg.textContent = `Could not load the model (${e.message}).`; return; }
+
+  const fov = 0.5;
+  function draw() {
+    if (queued) return; queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+      const W = Math.round(w * dpr), H = Math.round(h * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (const p of parts) for (let c = 0; c < 3; c++) { const z = c === 2 ? p.lift * open : 0; lo[c] = Math.min(lo[c], p.lo[c] + z); hi[c] = Math.max(hi[c], p.hi[c] + z); }
+      const mid = lo.map((v, i) => (v + hi[i]) / 2), size = lo.map((v, i) => hi[i] - v), asp = w / h, flat = Math.hypot(size[0], size[1]);
+      /* fit height and width separately; leave the right part free for labels when apart */
+      const room = 1 - .36 * open, tall = size[2] * Math.cos(elev) + flat * Math.abs(Math.sin(elev));
+      const dist = (Math.max(tall, flat / (asp * room)) / 2 * .98 / Math.tan(fov / 2) + flat / 2) / zoom, shift = -.17 * open * asp * dist * Math.tan(fov / 2) * 2;
+      const view = mul(trans(shift, 0, -dist), mul(rotX(elev - Math.PI / 2), mul(rotZ(yaw), trans(-mid[0], -mid[1], -mid[2])))), pr = persp(fov, asp, dist / 50, dist * 3 + 200);
+      gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+      gl.uniformMatrix4fv(uPr, false, pr);
+      const tags = [];
+      for (const p of parts) {
+        const mv = mul(view, trans(0, 0, p.lift * open));
+        gl.uniformMatrix4fv(uMv, false, mv); gl.uniform3fv(uCol, p.col);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.p); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.n); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, p.count);
+        if (p.tag) { /* anchor: right-most corner of the part at mid height */
+          const m = mul(pr, mv); let best = null;
+          for (const x of [p.lo[0], p.hi[0]]) for (const y of [p.lo[1], p.hi[1]]) { const z = (p.lo[2] + p.hi[2]) / 2, k = m[3] * x + m[7] * y + m[11] * z + m[15];
+            const s = [((m[0] * x + m[4] * y + m[8] * z + m[12]) / k + 1) / 2 * w, (1 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / k) / 2 * h]; if (!best || s[0] > best[0]) best = s; }
+          tags.push({ p, x: best[0], y: best[1] });
+        }
+      }
+      const show = Math.max(0, Math.min(1, (open - .45) / .35)); box.style.opacity = svg.style.opacity = show;
+      const left = w * (w < 600 ? .61 : .68); let last = -1e9;
+      tags.sort((a, b) => a.y - b.y).forEach(t => { const th = t.p.tag.offsetHeight; t.ly = Math.max(t.y, last + th + 6, th / 2 + 6); last = t.ly; });
+      for (let i = tags.length - 1, lim = h - 6; i >= 0; i--) { const th = tags[i].p.tag.offsetHeight; tags[i].ly = Math.min(tags[i].ly, lim - th / 2); lim = tags[i].ly - th / 2 - 6; }
+      for (const t of tags) { t.p.tag.style.transform = `translate(${left}px,${t.ly - t.p.tag.offsetHeight / 2}px)`;
+        const ax = Math.min(t.x, left - 12); for (const [k, v] of [['x1', ax], ['y1', t.y], ['x2', left], ['y2', t.ly]]) t.p.line.setAttribute(k, v);
+        t.p.dot.setAttribute('cx', ax); t.p.dot.setAttribute('cy', t.y); }
+      toggle.textContent = open > .5 ? 'Put it together' : 'Take it apart';
+    });
+  }
+  const set = v => { open = v; slider.value = Math.round(v * 100); draw(); };
+  const go = to => { cancelAnimationFrame(anim); if (Kit.reduced()) return set(to);
+    const from = open, t0 = performance.now(), step = t => { const k = Math.min(1, (t - t0) / 1100); set(from + (to - from) * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2)); if (k < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); };
+  const reset = () => { yaw = d.yaw * Math.PI / 180; elev = d.elev * Math.PI / 180; zoom = 1; draw(); };
+  const scale = f => { zoom = Math.max(.4, Math.min(6, zoom * f)); draw(); };
+  toggle.addEventListener('click', () => go(open > .5 ? 0 : 1));
+  slider.addEventListener('input', () => { cancelAnimationFrame(anim); open = slider.value / 100; draw(); });
+  el.querySelector('[data-asm=reset]').addEventListener('click', reset);
+  el.querySelector('[data-asm=in]').addEventListener('click', () => scale(1.3));
+  el.querySelector('[data-asm=out]').addEventListener('click', () => scale(1 / 1.3));
+  const pts = new Map(); let pinch = 0;
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); });
+  canvas.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const [x, y] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) { yaw += (e.clientX - x) * .01; elev = Math.max(-1.5, Math.min(1.5, elev + (e.clientY - y) * .01)); draw(); }
+    else { const [a, b] = [...pts.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) scale(dd / pinch); pinch = dd; } });
+  const up = e => { pts.delete(e.pointerId); pinch = 0; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('dblclick', reset);
+  canvas.addEventListener('keydown', e => { const k = { ArrowLeft: () => yaw -= .15, ArrowRight: () => yaw += .15, ArrowUp: () => elev = Math.min(1.5, elev + .15), ArrowDown: () => elev = Math.max(-1.5, elev - .15), '+': () => scale(1.2), '=': () => scale(1.2), '-': () => scale(1 / 1.2), '0': reset }[e.key];
+    if (k) { e.preventDefault(); k(); draw(); } });
+  new ResizeObserver(draw).observe(canvas); reset();
+});
+}
+</script>
+<script>/* scene-player: a 3D scene from plain data that plays in steps. The reader can turn, zoom and pan at any time. No libraries. */
+{
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
+const ident = () => { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; };
+const trans = (x, y, z) => { const m = ident(); m[12] = x; m[13] = y; m[14] = z; return m; };
+const rot = (ax, a) => { const m = ident(), c = Math.cos(a), s = Math.sin(a), i = (ax + 1) % 3, j = (ax + 2) % 3; m[i * 5] = c; m[i * 4 + j] = s; m[j * 4 + i] = -s; m[j * 5] = c; return m; };
+const persp = (fov, asp, n, f) => { const t = 1 / Math.tan(fov / 2), m = new Float32Array(16); m[0] = t / asp; m[5] = t; m[10] = (f + n) / (n - f); m[11] = -1; m[14] = 2 * f * n / (n - f); return m; };
+const RAD = Math.PI / 180, FOV = .5, ease = k => k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k), mix = (a, b, k) => a + (b - a) * k;
+const VS = `attribute vec3 p;attribute vec3 n;uniform mat4 mv;uniform mat4 pr;varying vec3 vn;
+void main(){vn=(mv*vec4(n,0.)).xyz;gl_Position=pr*mv*vec4(p,1.);}`;
+const FS = `precision mediump float;varying vec3 vn;uniform vec4 col;
+void main(){vec3 N=normalize(vn);if(!gl_FrontFacing)N=-N;float d=max(dot(N,normalize(vec3(-.35,.6,1.))),0.);
+gl_FragColor=vec4(min(col.rgb*(.45+.62*d),1.),col.a);}`;
+
+/* ---- shapes -> triangle soup */
+const sub = (a, b) => a.map((v, i) => v - b[i]), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+const quad = (o, a, b, c, d) => o.push(...a, ...b, ...c, ...a, ...c, ...d);
+function ring(c, dir, r, n, keep) { const u = keep || unit(cross(dir, Math.abs(dir[2]) < .9 ? [0, 0, 1] : [1, 0, 0])), v = cross(dir, u);
+  return Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI; return c.map((q, k) => q + r * (Math.cos(a) * u[k] + Math.sin(a) * v[k])); }); }
+function loft(o, rings, caps = true) { const n = rings[0].length;
+  for (let k = 0; k + 1 < rings.length; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n; quad(o, rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]); }
+  if (caps) { const a = rings[0], b = rings[rings.length - 1]; for (let i = 1; i + 1 < n; i++) o.push(...a[0], ...a[i + 1], ...a[i], ...b[0], ...b[i], ...b[i + 1]); } }
+const SHAPE = {
+  box(o, p) { const ax = p.axis ?? 2, i = (ax + 1) % 3, j = (ax + 2) % 3, r = Math.min(p.r || 0, (p.max[i] - p.min[i]) / 2, (p.max[j] - p.min[j]) / 2), s = r ? 6 : 0, at = h => { const out = [];
+      for (const [q, x, y] of [[0, p.max[i] - r, p.max[j] - r], [1, p.min[i] + r, p.max[j] - r], [2, p.min[i] + r, p.min[j] + r], [3, p.max[i] - r, p.min[j] + r]])
+        for (let k = 0; k <= s; k++) { const a = (q + (s ? k / s : 0)) * Math.PI / 2, v = []; v[ax] = h; v[i] = x + r * Math.cos(a); v[j] = y + r * Math.sin(a); out.push(v); } return out; };
+    loft(o, [at(p.min[ax]), at(p.max[ax])]); },
+  cyl(o, p) { const d = unit(sub(p.b, p.a)); loft(o, [ring(p.a, d, p.r, 28), ring(p.b, d, p.r2 ?? p.r, 28)]); },
+  prism(o, p) { const ax = p.axis ?? 2, at = h => p.pts.map(([x, y]) => { const v = []; v[ax] = h; v[(ax + 1) % 3] = x; v[(ax + 2) % 3] = y; return v; }); loft(o, [at(p.from), at(p.to)]); },
+  ball(o, p) { const R = []; for (let k = 0; k <= 10; k++) { const a = (k / 10 - .5) * Math.PI; R.push(ring([p.at[0], p.at[1], p.at[2] + p.r * Math.sin(a)], [0, 0, 1], p.r * Math.cos(a), 20)); } loft(o, R, false); },
+  tube(o, p) { /* smooth curve through the points */ const P = p.path, C = []; for (let i = 0; i + 1 < P.length; i++) for (let s = 0; s < 8; s++) { const t = s / 8, [a, b, c, d] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]];
+      C.push(b.map((_, k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3))); } C.push(P[P.length - 1]);
+    let u; /* carry the frame along so the tube does not twist */
+    loft(o, C.map((c, i) => { const g = unit(sub(C[Math.min(C.length - 1, i + 1)], C[Math.max(0, i - 1)])); u ||= cross(g, Math.abs(g[2]) < .9 ? [0, 0, 1] : [1, 0, 0]); const k = u[0] * g[0] + u[1] * g[1] + u[2] * g[2]; u = unit(u.map((v, j) => v - k * g[j])); return ring(c, g, p.r, 20, u); })); },
+  stl(o, p) { const s = atob(p.b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    const dv = new DataView(u.buffer), n = dv.getUint32(80, true), A = p.axes || [[1, 0, 0], [0, 1, 0], [0, 0, 1]], at = p.at || [0, 0, 0]; if (84 + n * 50 !== u.length) throw new Error('not a binary STL');
+    for (let i = 0; i < n; i++) for (let v = 0; v < 3; v++) { const q = [0, 1, 2].map(k => dv.getFloat32(96 + i * 50 + v * 12 + k * 4, true)); for (let k = 0; k < 3; k++) o.push(at[k] + q[0] * A[0][k] + q[1] * A[1][k] + q[2] * A[2][k]); } }
+};
+const normals = pos => { const n = new Float32Array(pos.length); for (let i = 0; i < pos.length; i += 9) { const a = pos.slice(i, i + 3), c = unit(cross(sub(pos.slice(i + 3, i + 6), a), sub(pos.slice(i + 6, i + 9), a))); for (let j = 0; j < 9; j++) n[i + j] = c[j % 3]; } return n; };
+
+Kit.register('scene', el => {
+  const d = Kit.data(el), $ = s => el.querySelector(s), $$ = s => [...el.querySelectorAll(s)], canvas = $('canvas'), msg = $('.scn-msg'), box = $('.scn-labels'), slider = $('input[type=range]'), playB = $('[data-scn=play]'), speedB = $('[data-scn=speed]'), followB = $('[data-scn=follow]');
+  const gl = canvas.getContext('webgl', { antialias: true }); if (!gl) { msg.textContent = 'This browser cannot show 3D. The steps below still tell the story.'; }
+  const N = d.steps.length, secs = d.steps.map(s => s.seconds || 3), total = secs.reduce((a, b) => a + b, 0), starts = secs.map((_, i) => secs.slice(0, i).reduce((a, b) => a + b, 0));
+  let variant = d.variants[0]?.id, sec = 0, playing = false, stopAt = total, speed = 1, last = 0, queued = false, free = null, glide = null, dwell = 0;
+  const mine = x => !x.variant || x.variant === variant, on = (x, t) => !x.show || x.show.some(([a, b]) => t >= a && t < b);
+  const stepOf = s => { let i = N - 1; while (i && s < starts[i]) i--; return i; }, toT = s => { const i = stepOf(s); return i + Math.min(1, (s - starts[i]) / secs[i]); };
+
+  let U = {}, aP, aN; const parts = [];
+  if (gl) {
+    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+    for (const n of ['mv', 'pr', 'col']) U[n] = gl.getUniformLocation(prog, n); aP = gl.getAttribLocation(prog, 'p'); aN = gl.getAttribLocation(prog, 'n'); gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aN);
+    const buf = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+    try { for (const p of d.parts) { const o = []; SHAPE[p.shape](o, p); const c = p.color || '#9aa5ad';
+        parts.push({ group: p.group, variant: p.variant, show: p.show, alpha: p.alpha ?? 1, count: o.length / 3, p: buf(new Float32Array(o)), n: buf(normals(o)), col: [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255) }); p.b64 = null; }
+      parts.sort((a, b) => b.alpha - a.alpha); msg.textContent = '';
+    } catch (e) { msg.textContent = `Could not load the scene (${e.message}).`; }
+  }
+  const labels = d.labels.map(l => { const s = document.createElement('span'), i = document.createElement('i'); s.textContent = l.text; box.append(i, s); return { ...l, s, i }; });
+
+  /* ---- where everything is at step time t */
+  function pose(name, t) {
+    const tr = d.tracks.find(k => k.group === name && mine(k)); if (!tr) return [[0, 0, 0], [0, 0, 0]];
+    const K = tr.keys, full = k => [k[1], k[2] || [0, 0, 0]]; if (t <= K[0][0]) return full(K[0]);
+    for (let i = 0; i + 1 < K.length; i++) if (t < K[i + 1][0]) { const k = ease((t - K[i][0]) / (K[i + 1][0] - K[i][0])), a = full(K[i]), b = full(K[i + 1]); return [0, 1].map(q => a[q].map((v, j) => mix(v, b[q][j], k))); }
+    return full(K[K.length - 1]);
+  }
+  function matrix(name, t) { if (!name) return ident(); const g = d.groups[name], [o, r] = pose(name, t), c = g.pivot || [0, 0, 0];
+    const m = mul(trans(o[0] + c[0], o[1] + c[1], o[2] + c[2]), mul(rot(2, r[2] * RAD), mul(rot(1, r[1] * RAD), mul(rot(0, r[0] * RAD), trans(-c[0], -c[1], -c[2])))));
+    return g.parent ? mul(matrix(g.parent, t), m) : m; }
+  const blend = (a, b, k) => ({ at: a.at.map((v, i) => mix(v, b.at[i], k)), yaw: mix(a.yaw, b.yaw, k), elev: mix(a.elev, b.elev, k), dist: mix(a.dist, b.dist, k) });
+  const viewAt = t => { const i = Math.min(N - 1, Math.floor(t)), f = t - i, v = d.steps[i].view, spun = (s, k) => ({ ...s, yaw: s.yaw + (s.spin || 0) * k }); if (!i) return spun(v, f); return blend(spun(d.steps[i - 1].view, 1), spun(v, f), ease(f / .4)); };
+
+  function render() {
+    const t = toT(sec), i = Math.min(N - 1, Math.floor(t)), s = d.steps[i], cam = free || viewAt(t);
+    slider.value = Math.round(sec / total * 1000); slider.setAttribute('aria-valuetext', `Step ${i + 1} of ${N}: ${s.name}`);
+    const name = `${i + 1} of ${N} · ${s.name}`, text = typeof s.caption === 'object' ? s.caption[variant] : s.caption;
+    if ($('.scn-name').textContent !== name) $('.scn-name').textContent = name; if ($('.scn-text').textContent !== text) $('.scn-text').textContent = text;
+    $$('[data-step]').forEach((b, k) => { b.classList.toggle('now', k === i); k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+    playB.textContent = playing ? 'Pause' : sec >= total ? 'Play again' : 'Play'; followB.setAttribute('aria-pressed', !free);
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!gl || !w || !h) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * dpr), H = Math.round(h * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const asp = w / h, dist = cam.dist * Math.max(1, 1.25 / asp), view = mul(trans(0, 0, -dist), mul(rot(0, cam.elev * RAD - Math.PI / 2), mul(rot(2, cam.yaw * RAD), trans(...cam.at.map(v => -v))))), pr = persp(FOV, asp, Math.max(1, dist / 40), dist * 3 + 1500);
+    gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniformMatrix4fv(U.pr, false, pr);
+    const M = { '': view }; for (const g of Object.keys(d.groups)) M[g] = mul(view, matrix(g, t));
+    for (const p of parts) { if (!mine(p) || !on(p, t)) continue; gl.depthMask(p.alpha === 1); gl.uniformMatrix4fv(U.mv, false, M[p.group || '']); gl.uniform4f(U.col, ...p.col, p.alpha);
+      gl.bindBuffer(gl.ARRAY_BUFFER, p.p); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, p.n); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, p.count); }
+    gl.depthMask(true);
+    const placed = [];
+    for (const l of labels) { const m = mul(pr, M[l.group || '']), [x, y, z] = l.at, k = m[3] * x + m[7] * y + m[11] * z + m[15], px = ((m[0] * x + m[4] * y + m[8] * z + m[12]) / k + 1) / 2 * w, py = (1 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / k) / 2 * h;
+      const vis = mine(l) && on(l, t) && k > 0 && px > 0 && px < w && py > 0 && py < h; l.s.style.display = l.i.style.display = vis ? '' : 'none'; if (vis) placed.push({ l, px, py }); }
+    placed.sort((a, b) => a.py - b.py); const taken = [];
+    for (const { l, px, py } of placed) { const tw = l.s.offsetWidth, th = l.s.offsetHeight, lx = Math.max(6, Math.min(w - tw - 6, px + (l.dx ?? 22))); let ly = Math.max(6, py + (l.dy ?? -40));
+      for (const q of taken) if (lx < q.x + q.w + 4 && q.x < lx + tw + 4 && ly < q.y + q.h + 4 && q.y < ly + th + 4) ly = q.y + q.h + 4; ly = Math.min(h - th - 6, ly); taken.push({ x: lx, y: ly, w: tw, h: th });
+      l.s.style.transform = `translate(${lx}px,${ly}px)`; const ex = Math.max(lx, Math.min(lx + tw, px)), ey = ly + (py > ly + th / 2 ? th : 0), len = Math.hypot(ex - px, ey - py);
+      l.i.style.height = len + 'px'; l.i.style.transform = `translate(${px}px,${py}px) rotate(${Math.atan2(ey - py, ex - px) - Math.PI / 2}rad)`; }
+  }
+  const tick = now => { queued = false; const dt = Math.min(.1, (now - last) / 1000); last = now; let again = false;
+    if (playing) { again = true;
+      if (Kit.reduced()) { dwell += dt * speed; const i = stepOf(sec); if (dwell >= secs[i]) { dwell = 0; if (i + 1 >= N || starts[i] + secs[i] >= stopAt) playing = false; else sec = starts[i + 1] + secs[i + 1] * .999; } }
+      else { sec += dt * speed; if (sec >= stopAt) { sec = stopAt === total ? total : stopAt - .001; playing = false; } } }
+    if (glide) { const k = Math.min(1, (now - glide.t0) / 500); free = blend(glide.from, glide.to, ease(k)); if (k < 1) again = true; else glide = null; }
+    render(); if (again) ask(); };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+  const play = to => { stopAt = to; playing = true; last = performance.now(); if (Kit.reduced()) { dwell = 0; const i = stepOf(sec); sec = starts[i] + secs[i] * .999; } ask(); };
+  const grab = () => { glide = null; free ||= structuredClone(viewAt(toT(sec))); };
+  const goTo = v => { const to = { at: v.at, yaw: v.yaw, elev: v.elev, dist: v.dist }, from = structuredClone(free || viewAt(toT(sec))); from.yaw = to.yaw + ((from.yaw - to.yaw + 540) % 360 + 360) % 360 - 180; if (Kit.reduced()) { free = to; glide = null; } else { free = from; glide = { from, to, t0: performance.now() }; } ask(); };
+  const zoom = f => { grab(); free.dist = Math.max(30, Math.min(3000, free.dist / f)); ask(); };
+  const turn = (x, y) => { grab(); free.yaw += x; free.elev = Math.max(-20, Math.min(89.9, free.elev + y)); ask(); };
+  const pan = (x, y) => { grab(); const k = free.dist * Math.tan(FOV / 2) * 2 / canvas.clientHeight, a = free.yaw * RAD, e = free.elev * RAD, c = Math.cos(a), s = Math.sin(a), up = [s * Math.sin(e), c * Math.sin(e), Math.cos(e)]; free.at = free.at.map((v, i) => v - k * x * [c, -s, 0][i] + k * y * up[i]); ask(); };
+
+  playB.addEventListener('click', () => { if (playing) { playing = false; ask(); } else { if (sec >= total || (Kit.reduced() && stepOf(sec) === N - 1)) sec = 0; play(total); } });
+  slider.addEventListener('input', () => { playing = false; sec = slider.value / 1000 * total; ask(); });
+  speedB.addEventListener('click', () => { speed = { 1: 2, 2: .5, .5: 1 }[speed]; speedB.textContent = speed === .5 ? '½×' : speed + '×'; speedB.setAttribute('aria-label', 'Speed: ' + { 1: 'normal', 2: 'double', .5: 'half' }[speed]); });
+  followB.addEventListener('click', () => { if (free) { free = glide = null; } else grab(); ask(); });
+  $$('[data-step]').forEach((b, i) => b.addEventListener('click', () => { sec = starts[i]; play(starts[i] + secs[i]); }));
+  $$('[data-view]').forEach((b, i) => b.addEventListener('click', () => goTo(d.views[i])));
+  const setVar = id => { variant = id; $$('[data-var]').forEach(b => b.setAttribute('aria-pressed', b.dataset.var === id)); const n = $('.scn-vnote'); if (n) n.textContent = d.variants.find(v => v.id === id).note || ''; ask(); };
+  $$('[data-var]').forEach(b => b.addEventListener('click', () => setVar(b.dataset.var)));
+  $('[data-scn=in]').addEventListener('click', () => zoom(1.3)); $('[data-scn=out]').addEventListener('click', () => zoom(1 / 1.3));
+
+  const pts = new Map(); let pinch = 0;
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+  canvas.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const [x, y] = pts.get(e.pointerId), dx = e.clientX - x, dy = e.clientY - y; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) e.shiftKey || e.buttons & 2 ? pan(dx, dy) : turn(dx * .5, dy * .5);
+    else { const [a, b] = [...pts.values()], q = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(q / pinch); pinch = q; pan(dx / 2, dy / 2); } });
+  const up = e => { pts.delete(e.pointerId); pinch = 0; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => { if (document.activeElement !== canvas) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015)); }, { passive: false });
+  canvas.addEventListener('keydown', e => { const m = e.shiftKey ? pan : null, k = { ArrowLeft: () => m ? m(30, 0) : turn(-8, 0), ArrowRight: () => m ? m(-30, 0) : turn(8, 0), ArrowUp: () => m ? m(0, 30) : turn(0, 8), ArrowDown: () => m ? m(0, -30) : turn(0, -8), '+': () => zoom(1.2), '=': () => zoom(1.2), '-': () => zoom(1 / 1.2), ' ': () => playB.click(), '0': () => { free = glide = null; ask(); } }[e.key]; if (k) { e.preventDefault(); k(); } });
+  new ResizeObserver(ask).observe(canvas);
+  new IntersectionObserver(([x]) => { if (!x.isIntersecting && playing) { playing = false; ask(); } }).observe(el);
+  if (variant) setVar(variant); else ask();
+});
 }
 </script>
 <script>/* stl-viewer: tiny STL parser (binary + ASCII) + WebGL flat shading + orbit controls. No libraries.

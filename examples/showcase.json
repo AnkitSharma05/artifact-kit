@@ -531,6 +531,288 @@
    "height": 340
   },
   {
+   "type": "assembly",
+   "start": 100,
+   "parts": [
+    {
+     "src": "../capabilities/stl-viewer/test.stl",
+     "label": "Lower part",
+     "color": "#5f7585",
+     "lift": 0
+    },
+    {
+     "src": "../capabilities/stl-viewer/test.stl",
+     "label": "Upper part",
+     "color": "#8fdcc4",
+     "lift": 40
+    }
+   ],
+   "heading": "Take-apart model (assembly-viewer add-on)",
+   "height": 420
+  },
+  {
+   "type": "scene",
+   "heading": "3D animation in steps (scene-player add-on)",
+   "height": 420,
+   "groups": {
+    "lid": {
+     "pivot": [
+      0,
+      0,
+      24
+     ]
+    }
+   },
+   "parts": [
+    {
+     "shape": "box",
+     "min": [
+      -30,
+      -20,
+      0
+     ],
+     "max": [
+      30,
+      20,
+      22
+     ],
+     "r": 5,
+     "axis": 2,
+     "color": "#5f7585"
+    },
+    {
+     "shape": "box",
+     "group": "lid",
+     "min": [
+      -31,
+      -21,
+      22
+     ],
+     "max": [
+      31,
+      21,
+      26
+     ],
+     "r": 6,
+     "axis": 2,
+     "color": "#e8b21a"
+    }
+   ],
+   "tracks": [
+    {
+     "group": "lid",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0,
+        50
+       ],
+       [
+        0,
+        25,
+        0
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        0,
+        30
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       1.8,
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "name": "Hold it above",
+     "seconds": 2,
+     "caption": "Keep the lid level.",
+     "view": {
+      "at": [
+       0,
+       0,
+       30
+      ],
+      "yaw": 30,
+      "elev": 25,
+      "dist": 260
+     }
+    },
+    {
+     "name": "Lower it",
+     "seconds": 2,
+     "caption": "Lower it until it sits flat.",
+     "view": {
+      "at": [
+       0,
+       0,
+       15
+      ],
+      "yaw": 50,
+      "elev": 20,
+      "dist": 200
+     }
+    }
+   ],
+   "labels": [
+    {
+     "text": "Lid",
+     "group": "lid",
+     "at": [
+      31,
+      0,
+      24
+     ]
+    }
+   ],
+   "views": [
+    {
+     "name": "Front",
+     "at": [
+      0,
+      0,
+      20
+     ],
+     "yaw": 0,
+     "elev": 8,
+     "dist": 230
+    },
+    {
+     "name": "Top",
+     "at": [
+      0,
+      0,
+      20
+     ],
+     "yaw": 0,
+     "elev": 89,
+     "dist": 230
+    }
+   ]
+  },
+  {
+   "type": "hbars",
+   "heading": "Horizontal bars (hbars add-on)",
+   "takeaway": "The tray is quickest.",
+   "max": 30,
+   "unit": " min",
+   "panels": [
+    {
+     "title": "Print time",
+     "tag": "measured",
+     "rows": [
+      {
+       "label": "Tray",
+       "value": 13.6
+      },
+      {
+       "label": "Old box",
+       "value": 95,
+       "tone": "mute",
+       "text": "95 min"
+      },
+      {
+       "label": "New box",
+       "value": null
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "tag": "judgement",
+     "text": "One print each."
+    }
+   ]
+  },
+  {
+   "type": "lanes",
+   "heading": "Where the work happens (lanes add-on)",
+   "takeaway": "The slicing happens on the computer.",
+   "lanes": [
+    {
+     "title": "Today",
+     "tag": "measured",
+     "from": {
+      "place": "Phone",
+      "icon": "phone",
+      "parts": [
+       "Pick a model"
+      ]
+     },
+     "send": "file",
+     "to": {
+      "place": "Computer",
+      "icon": "computer",
+      "parts": [
+       {
+        "text": "Slicer",
+        "key": "ink",
+        "label": "works here"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "scorecard",
+   "heading": "Scorecard (scorecard add-on)",
+   "takeaway": "The tray wins so far.",
+   "systems": [
+    "Tray",
+    "Box"
+   ],
+   "rows": [
+    {
+     "name": "Speed",
+     "cells": [
+      {
+       "mark": 2,
+       "tag": "measured",
+       "text": "14 minutes"
+      },
+      {
+       "mark": [
+        0,
+        1
+       ],
+       "tag": "judgement"
+      }
+     ]
+    },
+    {
+     "name": "Strength",
+     "cells": [
+      {
+       "mark": "pending"
+      },
+      {
+       "mark": null,
+       "tag": "not published"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "type": "links",
    "heading": "Links",
    "items": [

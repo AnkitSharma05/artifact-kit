@@ -1,0 +1,16 @@
+{
+  "name": "scorecard",
+  "block": "scorecard",
+  "purpose": "Scores several systems on several criteria, 0 to 2 each, with the evidence behind every mark and totals that stay a range while anything is unknown.",
+  "when": "Comparing options where some marks are not known. If everything is known and short, use a table.",
+  "cdn": [],
+  "css": "component.css",
+  "render": "render.py",
+  "fields": {
+    "takeaway": "One line above the picture.",
+    "systems": "[str]: column names. Required.",
+    "rows": "[{name, cells}], one cell per system. Cell: {mark, tag, text}. mark: 0, 1, 2, [low, high], \"pending\" (⏳) or null (no public evidence). Pending and null count as 0 to 2 in the total.",
+    "notes": "[{tag, text}]: small print."
+  },
+  "example": "example.json"
+}

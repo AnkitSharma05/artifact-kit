@@ -1,0 +1,40 @@
+{
+  "template": "explainer",
+  "title": "lanes example",
+  "search": "An example page for the lanes block of artifact-kit. A person sees one sample of the block. Flat grey layout, light or dark.",
+  "blocks": [
+    {
+      "type": "title"
+    },
+    {
+      "type": "lanes",
+      "heading": "Example",
+      "takeaway": "The slicing happens on the computer.",
+      "lanes": [
+        {
+          "title": "Today",
+          "tag": "measured",
+          "from": {
+            "place": "Phone",
+            "icon": "phone",
+            "parts": [
+              "Pick a model"
+            ]
+          },
+          "send": "file",
+          "to": {
+            "place": "Computer",
+            "icon": "computer",
+            "parts": [
+              {
+                "text": "Slicer",
+                "key": "ink",
+                "label": "works here"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

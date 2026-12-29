@@ -1,0 +1,50 @@
+{
+  "template": "explainer",
+  "title": "scorecard example",
+  "search": "An example page for the scorecard block of artifact-kit. A person sees one sample of the block. Flat grey layout, light or dark.",
+  "blocks": [
+    {
+      "type": "title"
+    },
+    {
+      "type": "scorecard",
+      "heading": "Example",
+      "takeaway": "The tray wins so far.",
+      "systems": [
+        "Tray",
+        "Box"
+      ],
+      "rows": [
+        {
+          "name": "Speed",
+          "cells": [
+            {
+              "mark": 2,
+              "tag": "measured",
+              "text": "14 minutes"
+            },
+            {
+              "mark": [
+                0,
+                1
+              ],
+              "tag": "judgement"
+            }
+          ]
+        },
+        {
+          "name": "Strength",
+          "cells": [
+            {
+              "mark": "pending"
+            },
+            {
+              "mark": null,
+              "tag": "not published"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

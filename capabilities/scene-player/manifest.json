@@ -1,0 +1,24 @@
+{
+  "name": "scene-player",
+  "block": "scene",
+  "purpose": "Animated 3D scene made of simple shapes and STL parts: play/pause, steps with captions, scrub slider, speed, view buttons. Orbit, zoom and pan at any time, also while it plays.",
+  "when": "A page shows how to use, fit or assemble something, step by step, and the reader should be able to look from any angle. For a still model use stl; for a take-apart view use assembly.",
+  "cdn": [],
+  "js": "component.js",
+  "css": "component.css",
+  "render": "render.py",
+  "fields": {
+    "groups": "{name: {parent, pivot: [x,y,z]}}: things that move. Optional pivot is the point they rotate around.",
+    "parts": "[{shape, group, color: #rrggbb, alpha, show, variant, ...}]. shape box: min, max, r (corner radius), axis (0-2, extrusion direction for r). cyl: a, b, r, r2. ball: at, r. prism: pts [[a,b]] (convex outline), axis, from, to; the outline is in the two axes after axis (axis 0: y, z; axis 1: z, x; axis 2: x, y). tube: path [[x,y,z]], r. stl: src (binary STL), at [x,y,z], axes (where the STL's x, y, z point in the scene; default identity).",
+    "tracks": "[{group, variant, keys: [[t, [dx,dy,dz], [rx,ry,rz]]]}]. t counts steps: 2.5 is halfway through the third step. Offsets in mm, turns in degrees.",
+    "steps": "[{name, seconds, caption (text, or {variant id: text}), view: {at, yaw, elev, dist, spin}}]. yaw 0 looks from the front, 90 from the left. Required.",
+    "labels": "[{text, group, at, show, variant}]: names pinned to a point.",
+    "views": "[{name, at, yaw, elev, dist}]: view buttons.",
+    "variants": "[{id, label, note}]: switch between versions; parts, tracks and labels with a variant only show for that one.",
+    "show": "On parts and labels: [[from, to], ...] in step time; leave out for always.",
+    "height": "Canvas height in px; default 560 (at most 58vh on phones).",
+    "label": "Accessible name of the scene.",
+    "caption": "Optional line under the controls."
+  },
+  "example": "example.json"
+}

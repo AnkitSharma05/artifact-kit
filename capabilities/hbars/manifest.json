@@ -1,0 +1,18 @@
+{
+  "name": "hbars",
+  "block": "hbars",
+  "purpose": "Horizontal bars with the name above and the value at the end of each bar, in one or more panels on one shared scale.",
+  "when": "Comparing named things on a phone, when a value may be pending or far off the scale. For short labels and one series the kit's chart block is enough.",
+  "cdn": [],
+  "css": "component.css",
+  "render": "render.py",
+  "fields": {
+    "takeaway": "One line above the picture.",
+    "max": "Value at full bar width, the same in every panel. Required.",
+    "unit": "Text after each value, e.g. %.",
+    "key": "[{tone, text}]: what the bar colours mean.",
+    "panels": "[{title, tag, note, compact, max, rows}]. max overrides the shared scale for one panel. compact: true puts short names beside the bars (one scale among compact panels). Row: {label, value, tone: ink (default) / mute / accent / hatch, text, tag, note}. value null draws an empty dashed track with text (default ⏳ being measured); a value over max draws a cut bar, so give it a text.",
+    "notes": "[{tag, text}]: small print under the panels."
+  },
+  "example": "example.json"
+}

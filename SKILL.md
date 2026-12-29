@@ -31,7 +31,7 @@ Layout and colour in [references/style-guide.md](references/style-guide.md); cop
 
 ## Add-ons
 
-A capability is a folder `capabilities/<name>/` with `manifest.json`, `render.py`, its JS/CSS, `README.md` and `example.json`; `build.py` finds it by itself. Shipped: `stl-viewer` (block `stl`, interactive 3D view of an STL).
+A capability is a folder `capabilities/<name>/` with `manifest.json`, `render.py`, its JS/CSS, `README.md` and `example.json`; `build.py` finds it by itself. Shipped: `stl-viewer` (block `stl`, interactive 3D view of an STL), `assembly-viewer` (block `assembly`, several coloured parts with a take-apart slider and labels), `scene-player` (block `scene`, 3D animation in steps that the reader can turn while it plays), `hbars` (horizontal bars, pending and cut bars), `lanes` (where the work happens, phone / computer / servers), `scorecard` (0 to 2 marks with evidence and ranged totals).
 
 New one: `uv run scripts/new_capability.py <name>`, fill in the TODOs, then build its `example.json` until check.py is ok. CDN libraries go in the manifest's `cdn` list, pinned to an exact version on cdnjs or cdn.jsdelivr.net/npm.
 

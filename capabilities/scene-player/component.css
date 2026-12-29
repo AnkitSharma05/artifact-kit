@@ -1,0 +1,16 @@
+.scn-view{position:relative;background:var(--plane);overflow:hidden}
+.scn canvas{display:block;width:100%;touch-action:none;cursor:grab}
+.scn canvas:active{cursor:grabbing}
+.scn-labels{position:absolute;inset:0;pointer-events:none}
+.scn-labels span{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);padding:2px 8px;font-weight:500;font-size:15px;line-height:1.3;white-space:nowrap}
+.scn-labels i{position:absolute;left:0;top:0;width:1.5px;background:var(--ink);transform-origin:0 0}
+.scn-msg{position:absolute;left:14px;top:10px;margin:0}
+.scn-msg:empty{display:none}
+.scn-vnote{margin:8px 0 12px}
+.scn-cap{display:flex;flex-direction:column;gap:2px;min-height:84px;padding:14px 0 4px}
+.scn-name{font-size:19px;font-weight:500}
+.scn .ctrl{margin:12px 0 0}
+.scn .ctrl input{flex:1 1 180px;width:auto}
+.scn-steps button.now{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.scn canvas{max-height:58vh}.scn-labels span{font-size:13px;padding:1px 6px}.scn-cap{min-height:128px}}
+.scn .ctrl+.note{margin-top:14px}

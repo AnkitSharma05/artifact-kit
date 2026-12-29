@@ -1,0 +1,19 @@
+{
+  "template": "explainer",
+  "title": "scene-player example",
+  "search": "An example page for the scene-player block of artifact-kit. A person plays a short 3D animation of a lid going onto a box and turns it freely. Flat grey layout, light or dark.",
+  "blocks": [
+    {"type": "title"},
+    {"type": "scene", "heading": "Put the lid on", "height": 420,
+     "groups": {"lid": {"pivot": [0, 0, 24]}},
+     "parts": [
+       {"shape": "box", "min": [-30, -20, 0], "max": [30, 20, 22], "r": 5, "axis": 2, "color": "#5f7585"},
+       {"shape": "box", "group": "lid", "min": [-31, -21, 22], "max": [31, 21, 26], "r": 6, "axis": 2, "color": "#e8b21a"}],
+     "tracks": [{"group": "lid", "keys": [[0, [0, 0, 50], [0, 25, 0]], [1, [0, 0, 30], [0, 0, 0]], [1.8, [0, 0, 0]]]}],
+     "steps": [
+       {"name": "Hold it above", "seconds": 2, "caption": "Keep the lid level.", "view": {"at": [0, 0, 30], "yaw": 30, "elev": 25, "dist": 260}},
+       {"name": "Lower it", "seconds": 2, "caption": "Lower it until it sits flat.", "view": {"at": [0, 0, 15], "yaw": 50, "elev": 20, "dist": 200}}],
+     "labels": [{"text": "Lid", "group": "lid", "at": [31, 0, 24]}],
+     "views": [{"name": "Front", "at": [0, 0, 20], "yaw": 0, "elev": 8, "dist": 230}, {"name": "Top", "at": [0, 0, 20], "yaw": 0, "elev": 89, "dist": 230}]}
+  ]
+}

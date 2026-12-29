@@ -1,0 +1,26 @@
+.hbars{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.takeaway{font-size:19px;line-height:1.35;font-weight:500;margin:0 0 16px;max-width:52ch}
+.hbars .panel{background:var(--plane);padding:16px}
+.hbars h3{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.hbars .panel>p{margin:0 0 12px;font-size:15px}
+.hbars ul{list-style:none;margin:0;padding:0}
+.hbars .rows li{margin-top:10px;font-size:15px;line-height:1.35}
+.hbars .line{display:flex;align-items:center;gap:8px;margin-top:3px}
+.hbars .bar{flex:0 0 auto;height:16px;background:var(--ink);width:calc((100% - 5.5em)*var(--f))}
+.hbars .bar.mute{background:var(--mute);opacity:.62}
+.hbars .bar.accent{background:var(--accent);outline:1px solid var(--ink)}
+.hbars .bar.hatch{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 6px);border:1.5px solid var(--ink)}
+.hbars .bar.cut{clip-path:polygon(0 0,86% 0,82% 100%,0 100%,0 0,89% 0,100% 0,100% 100%,85% 100%,89% 0)}
+.hbars .bar.wait{flex:1 1 auto;width:auto;background:none;border:1.5px dashed var(--mute)}
+.hbars .compact .rows li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0 8px;margin-top:5px;align-items:center}
+.hbars .compact .line{margin:0}
+.hbars .compact .bar{width:calc((100% - 3.2em)*var(--f))}
+.hbars .compact .note{grid-column:2}
+.hbars .v{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbars .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 10px}
+.hbars .key i{display:inline-block;width:14px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--ink)}
+.hbars .key i.mute{background:var(--mute);opacity:.62}.hbars .key i.hatch{background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 6px);outline:1px solid var(--ink)}.hbars .key i.accent{background:var(--accent)}
+.fine{list-style:none;margin:14px 0 0;padding:0;font-size:15px;line-height:1.45}
+.fine li{margin-top:8px;max-width:70ch}
+@media(min-width:860px){.hbars .panels{grid-template-columns:repeat(6,minmax(0,1fr))}.hbars .panel{grid-column:span 2}.hbars .panel:first-child{grid-column:1/-1}}
+.hbars .panels{display:grid;gap:16px}

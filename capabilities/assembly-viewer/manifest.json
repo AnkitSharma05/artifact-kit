@@ -1,0 +1,20 @@
+{
+  "name": "assembly-viewer",
+  "block": "assembly",
+  "purpose": "Interactive 3D view of several STL parts, one colour each, with a slider that takes the assembly apart and labels every part.",
+  "when": "A page explains how a product goes together (final design reports, presentations). For a single part use the stl block.",
+  "cdn": [],
+  "js": "component.js",
+  "css": "component.css",
+  "render": "render.py",
+  "fields": {
+    "parts": "[{src, label, color, lift}]: binary STL in assembled position, name shown on the model (omit for none), #rrggbb, mm to move up when fully apart. Required.",
+    "start": "0 (together, default) to 100 (apart).",
+    "yaw": "Start angle in degrees; default 145.",
+    "elev": "Start height angle in degrees; default 28.",
+    "height": "Canvas height in px; default 560.",
+    "label": "Accessible name of the 3D view.",
+    "caption": "Optional line under the controls."
+  },
+  "example": "example.json"
+}

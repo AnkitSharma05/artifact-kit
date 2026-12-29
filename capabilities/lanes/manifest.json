@@ -1,0 +1,15 @@
+{
+  "name": "lanes",
+  "block": "lanes",
+  "purpose": "Where-does-it-happen diagram: each lane shows two places side by side, what each one does, and what travels between them.",
+  "when": "Comparing two to four setups by where the work happens (phone, computer, servers).",
+  "cdn": [],
+  "css": "component.css",
+  "render": "render.py",
+  "fields": {
+    "takeaway": "One line above the picture.",
+    "lanes": "[{title, tag, from, send, to, note}]. from and to: {place, icon: phone / computer / server, parts: [str or {text, key: ink / accent, label}]}. key marks the part that matters, label is the small line inside it. send: word on the arrow.",
+    "notes": "[{tag, text}]: small print under the lanes."
+  },
+  "example": "example.json"
+}

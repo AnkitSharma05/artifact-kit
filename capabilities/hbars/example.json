@@ -1,0 +1,45 @@
+{
+  "template": "explainer",
+  "title": "hbars example",
+  "search": "An example page for the hbars block of artifact-kit. A person sees one sample of the block. Flat grey layout, light or dark.",
+  "blocks": [
+    {
+      "type": "title"
+    },
+    {
+      "type": "hbars",
+      "heading": "Example",
+      "takeaway": "The tray is quickest.",
+      "max": 30,
+      "unit": " min",
+      "panels": [
+        {
+          "title": "Print time",
+          "tag": "measured",
+          "rows": [
+            {
+              "label": "Tray",
+              "value": 13.6
+            },
+            {
+              "label": "Old box",
+              "value": 95,
+              "tone": "mute",
+              "text": "95 min"
+            },
+            {
+              "label": "New box",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "tag": "judgement",
+          "text": "One print each."
+        }
+      ]
+    }
+  ]
+}

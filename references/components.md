@@ -49,7 +49,7 @@ All values are text: build.py escapes them. There is no raw-HTML block.
 | `links` | `items` [{text, href}] | atoms/link |
 | `theme` | none: Auto / Light / Dark buttons | atoms/theme-switch |
 
-Add-on block types (from `capabilities/`) are listed by `ls capabilities/*/manifest.json`; each manifest's `fields` documents its block. Shipped: `stl` (stl-viewer).
+Add-on block types (from `capabilities/`) are listed by `ls capabilities/*/manifest.json`; each manifest's `fields` documents its block. Shipped: `stl` (stl-viewer), `assembly` (assembly-viewer), `scene` (scene-player), `hbars`, `lanes`, `scorecard`.
 
 ### drawing
 

@@ -1,0 +1,5 @@
+{"template": "explainer", "title": "Assembly viewer example",
+ "search": "An example page for the assembly viewer block of artifact-kit. A person turns a small 3D model and takes it apart with a slider. Flat grey layout, light or dark.",
+ "blocks": [{"type": "title"}, {"type": "assembly", "start": 100, "parts": [
+   {"src": "../stl-viewer/test.stl", "label": "Lower part", "color": "#5f7585", "lift": 0},
+   {"src": "../stl-viewer/test.stl", "label": "Upper part", "color": "#8fdcc4", "lift": 40}]}]}
