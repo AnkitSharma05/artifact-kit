@@ -1,0 +1,554 @@
+{
+ "template": "explainer",
+ "title": "artifact-kit showcase",
+ "search": "A showcase of every building block in the artifact-kit design system for Claude artifacts. A person switches between light and dark, and tries the timelapse slider, before and after compare, photo gallery, interactive drawing, charts and 3D model viewer. Flat layout with concrete-grey bands, Hanken Grotesk type and one safety-yellow accent. Also called a component library or style guide.",
+ "blocks": [
+  {
+   "type": "title",
+   "title": "artifact-kit showcase",
+   "sub": "Every block the kit builds, in one page. Switch the theme to see light and dark.",
+   "meta": [
+    "v1",
+    "Atoms, molecules, organisms"
+   ]
+  },
+  {
+   "type": "theme"
+  },
+  {
+   "type": "text",
+   "heading": "Text",
+   "text": "Body text is 17px Hanken Grotesk on white or near-black. Labels are sentence case.\n\nKeep one idea per paragraph and one line per job."
+  },
+  {
+   "type": "table",
+   "heading": "Tags and status in a table",
+   "intro": "On phones the rows stack, each cell labelled from its column head.",
+   "columns": [
+    "Part",
+    "State",
+    "Note"
+   ],
+   "rows": [
+    [
+     "Lid",
+     {
+      "tag": "New",
+      "tone": "new",
+      "text": "v7"
+     },
+     "Reused"
+    ],
+    [
+     "Stops",
+     {
+      "status": "ok",
+      "text": "Passed"
+     },
+     {
+      "tag": "Moved",
+      "text": "1.95 mm closer"
+     }
+    ],
+    [
+     "Guides",
+     {
+      "status": "pending",
+      "text": "Not tested yet"
+     },
+     "Plug test next"
+    ],
+    [
+     "Slot",
+     {
+      "status": "fail",
+      "text": "Too low"
+     },
+     {
+      "text": "See the plan",
+      "href": "plan.html"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "stats",
+   "heading": "Big numbers",
+   "items": [
+    {
+     "value": "13.6 min",
+     "label": "test tray"
+    },
+    {
+     "value": "2.31 g",
+     "label": "filament"
+    },
+    {
+     "value": "0.15 mm",
+     "label": "gap left"
+    },
+    {
+     "value": "3",
+     "label": "versions"
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "style": "row",
+   "items": [
+    {
+     "value": "20 mm",
+     "label": "length"
+    },
+    {
+     "value": "18 mm",
+     "label": "width"
+    },
+    {
+     "value": "9 mm",
+     "label": "height"
+    }
+   ]
+  },
+  {
+   "type": "kv",
+   "heading": "Key and value",
+   "data": {
+    "File": "models/box_v10.gcode.3mf",
+    "Profile": "0.20 mm Standard · PLA Basic",
+    "Link": "https://claude.ai/"
+   }
+  },
+  {
+   "type": "timeline",
+   "heading": "Timeline",
+   "items": [
+    {
+     "time": "16:33",
+     "stage": "Start",
+     "detail": "Heat and level"
+    },
+    {
+     "time": "16:40",
+     "stage": "Printing",
+     "detail": "Layer 1",
+     "now": true
+    },
+    {
+     "time": "16:56",
+     "stage": "Finish"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "heading": "Steps",
+   "items": [
+    {
+     "title": "Slice",
+     "text": "Same profile",
+     "done": true
+    },
+    {
+     "title": "Print",
+     "text": "14 minutes"
+    },
+    {
+     "title": "Test",
+     "text": "Plug in five times"
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "heading": "Checklist",
+   "items": [
+    {
+     "name": "Print finished",
+     "status": "ok",
+     "proof": "No errors"
+    },
+    {
+     "name": "Board stays put",
+     "status": "pending",
+     "proof": "Your plug test"
+    },
+    {
+     "name": "Slot lines up",
+     "status": "fail",
+     "proof": "0.9 mm too high"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "heading": "Callouts",
+   "title": "Note",
+   "text": "A plain callout on the concrete plane."
+  },
+  {
+   "type": "callout",
+   "tone": "ok",
+   "title": "Passed",
+   "text": "Green rule for good news."
+  },
+  {
+   "type": "callout",
+   "tone": "bad",
+   "title": "Failed",
+   "text": "Red rule for a problem."
+  },
+  {
+   "type": "callout",
+   "tone": "accent",
+   "title": "The one thing to do",
+   "text": "Safety yellow, once per view."
+  },
+  {
+   "type": "timelapse",
+   "heading": "Timelapse",
+   "frames": [
+    {
+     "src": "../templates/media/frame-01.jpg",
+     "label": "12%"
+    },
+    {
+     "src": "../templates/media/frame-02.jpg",
+     "label": "24%"
+    },
+    {
+     "src": "../templates/media/frame-03.jpg",
+     "label": "36%"
+    },
+    {
+     "src": "../templates/media/frame-04.jpg",
+     "label": "48%"
+    },
+    {
+     "src": "../templates/media/frame-05.jpg",
+     "label": "60%"
+    },
+    {
+     "src": "../templates/media/frame-06.jpg",
+     "label": "72%"
+    },
+    {
+     "src": "../templates/media/frame-07.jpg",
+     "label": "84%"
+    },
+    {
+     "src": "../templates/media/frame-08.jpg",
+     "label": "96%"
+    }
+   ]
+  },
+  {
+   "type": "before-after",
+   "heading": "Before and after, side by side",
+   "before": {
+    "src": "../templates/media/frame-01.jpg",
+    "caption": "Before"
+   },
+   "after": {
+    "src": "../templates/media/done.jpg",
+    "caption": "After"
+   }
+  },
+  {
+   "type": "before-after",
+   "heading": "Before and after, compare",
+   "compare": true,
+   "before": {
+    "src": "../templates/media/frame-01.jpg",
+    "caption": "Before"
+   },
+   "after": {
+    "src": "../templates/media/done.jpg",
+    "caption": "After"
+   }
+  },
+  {
+   "type": "gallery",
+   "heading": "Gallery",
+   "intro": "Click a photo to see it large.",
+   "items": [
+    {
+     "src": "../templates/media/design-a.jpg",
+     "caption": "Design A"
+    },
+    {
+     "src": "../templates/media/design-b.jpg",
+     "caption": "Design B"
+    },
+    {
+     "src": "../templates/media/frame-05.jpg",
+     "caption": "Halfway"
+    },
+    {
+     "src": "../templates/media/done.jpg",
+     "caption": "Done"
+    }
+   ]
+  },
+  {
+   "type": "figure",
+   "heading": "Figure",
+   "src": "../templates/media/design-a.jpg",
+   "caption": "A single picture with a caption"
+  },
+  {
+   "type": "drawing",
+   "heading": "Interactive drawing",
+   "viewBox": "0 -3 44 33",
+   "label": "Side view of a shelf on a wall bracket",
+   "default": "thick",
+   "shapes": [
+    {
+     "el": "rect",
+     "x": 0,
+     "y": 0,
+     "width": 4,
+     "height": 30,
+     "fill": "mute"
+    },
+    {
+     "el": "text",
+     "x": 1,
+     "y": -1,
+     "font-size": 1.6,
+     "fill": "mute",
+     "text": "Wall"
+    }
+   ],
+   "versions": [
+    {
+     "id": "thin",
+     "label": "Thin",
+     "shapes": [
+      {
+       "el": "rect",
+       "x": 4,
+       "y": 14,
+       "width": 24,
+       "height": 2,
+       "fill": "ink",
+       "moves": true
+      },
+      {
+       "el": "polygon",
+       "points": "4,16 10,16 4,24",
+       "fill": "ink"
+      },
+      {
+       "el": "rect",
+       "x": 14,
+       "y": 6,
+       "width": 8,
+       "height": 8,
+       "fill": "ok",
+       "moves": true,
+       "when": "on"
+      },
+      {
+       "el": "text",
+       "x": 18,
+       "y": 11,
+       "font-size": 1.6,
+       "fill": "#ffffff",
+       "text-anchor": "middle",
+       "moves": true,
+       "when": "on",
+       "text": "5 kg"
+      },
+      {
+       "el": "text",
+       "x": 20,
+       "y": 26,
+       "font-size": 1.6,
+       "fill": "ink",
+       "font-weight": 700,
+       "text": "Bracket thin"
+      }
+     ],
+     "readouts": [
+      {
+       "value": "4 mm",
+       "label": "Shelf tip drops"
+      },
+      {
+       "value": "2 mm",
+       "label": "Bracket thickness"
+      }
+     ],
+     "verdict": "Shelf sags 4 mm",
+     "status": "bad",
+     "note": "The thin bracket bends under the load.",
+     "move": {
+      "dx": 0,
+      "dy": 4,
+      "rotate": 8
+     }
+    },
+    {
+     "id": "thick",
+     "label": "Thick",
+     "shapes": [
+      {
+       "el": "rect",
+       "x": 4,
+       "y": 14,
+       "width": 24,
+       "height": 2,
+       "fill": "ink",
+       "moves": true
+      },
+      {
+       "el": "polygon",
+       "points": "4,16 16,16 4,32",
+       "fill": "ink"
+      },
+      {
+       "el": "rect",
+       "x": 14,
+       "y": 6,
+       "width": 8,
+       "height": 8,
+       "fill": "ok",
+       "moves": true,
+       "when": "on"
+      },
+      {
+       "el": "text",
+       "x": 18,
+       "y": 11,
+       "font-size": 1.6,
+       "fill": "#ffffff",
+       "text-anchor": "middle",
+       "moves": true,
+       "when": "on",
+       "text": "5 kg"
+      },
+      {
+       "el": "text",
+       "x": 20,
+       "y": 26,
+       "font-size": 1.6,
+       "fill": "ink",
+       "font-weight": 700,
+       "text": "Bracket thick"
+      }
+     ],
+     "readouts": [
+      {
+       "value": "0.3 mm",
+       "label": "Shelf tip drops"
+      },
+      {
+       "value": "4 mm",
+       "label": "Bracket thickness"
+      }
+     ],
+     "verdict": "Shelf holds",
+     "status": "ok",
+     "note": "The thicker bracket keeps the shelf level.",
+     "move": {
+      "dx": 0,
+      "dy": 0.3,
+      "rotate": 0.6
+     }
+    }
+   ],
+   "action": {
+    "label": "Add the load",
+    "labelOn": "Remove the load",
+    "idle": "Press \"Add the load\""
+   }
+  },
+  {
+   "type": "chart",
+   "heading": "Bar chart",
+   "kind": "bar",
+   "unit": "min",
+   "highlight": 1,
+   "labels": [
+    "Cube",
+    "Tray",
+    "Box"
+   ],
+   "series": [
+    {
+     "name": "Minutes",
+     "values": [
+      6.5,
+      13.6,
+      24.2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "chart",
+   "heading": "Line chart",
+   "kind": "line",
+   "unit": "%",
+   "labels": [
+    "0",
+    "5",
+    "10",
+    "15",
+    "20"
+   ],
+   "series": [
+    {
+     "name": "Actual",
+     "values": [
+      0,
+      22,
+      45,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "Estimate",
+     "values": [
+      0,
+      25,
+      50,
+      75,
+      100
+     ],
+     "color": "mute",
+     "dashed": true
+    }
+   ]
+  },
+  {
+   "type": "stl",
+   "heading": "3D model (stl-viewer add-on)",
+   "src": "../capabilities/stl-viewer/test.stl",
+   "height": 340
+  },
+  {
+   "type": "links",
+   "heading": "Links",
+   "items": [
+    {
+     "text": "Print report example",
+     "href": "print-report.html"
+    },
+    {
+     "text": "Plan example",
+     "href": "plan.html"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "Band",
+   "band": true,
+   "text": "A full-width concrete band for a section that should stand apart."
+  }
+ ]
+}

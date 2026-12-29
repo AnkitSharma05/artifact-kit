@@ -1,0 +1,19 @@
+{
+  "name": "stl-viewer",
+  "block": "stl",
+  "purpose": "Interactive 3D view of an STL model: drag to turn, scroll or pinch to zoom, reset, auto-fit, flat shading in the kit colours, light and dark.",
+  "when": "A page shows a 3D-printed part, a CAD export or any mesh the reader should turn around (print reports, design-change explainers).",
+  "cdn": [],
+  "js": "viewer.js",
+  "css": "viewer.css",
+  "render": "render.py",
+  "fields": {
+    "src": "Path to the .stl (binary or ASCII), relative to the spec's folder or absolute. Required.",
+    "embed": "\"auto\" (default): embed as base64 when under embed_limit, else copy beside the page. true: always embed. false: always copy beside the page and fetch it.",
+    "embed_limit": "Bytes; default 2000000.",
+    "height": "Canvas height in px; default 420.",
+    "label": "Accessible name; default \"3D view of <file>\".",
+    "caption": "Optional line under the controls."
+  },
+  "example": "example.json"
+}

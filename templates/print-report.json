@@ -1,0 +1,39 @@
+{
+ "template": "print-report",
+ "title": "Print report: test tray v9",
+ "blocks": [
+  {"type": "title", "title": "Print report: test tray v9", "meta": ["2026-12-20 17:30", "12 min 36 s"], "state": "Finished", "status": "ok",
+   "image": {"src": "media/done.jpg", "alt": "Finished part on the build plate"}},
+  {"type": "kv", "heading": "Summary", "data": {
+    "Result": "Finished: 40/40 layers, no printer errors",
+    "Time": "17:30 to 17:42 (12 min 36 s; the slicer estimated 12 min 59 s)",
+    "Filament": "2.02 g grey PLA, 0.2 mm layers, textured plate, no supports",
+    "Next": "⏳ Plug test with the board · ⏳ If it passes: print the full box"}},
+  {"type": "timeline", "heading": "Timeline", "items": [
+    {"time": "17:30", "stage": "Start", "detail": "Heat, wipe, bed levelling"},
+    {"time": "17:36", "stage": "Printing", "detail": "Layer 1: floor; nozzle 220 °C, bed 65 °C"},
+    {"time": "17:40", "stage": "Stops and slot", "detail": "Layer 20: stops almost done"},
+    {"time": "17:42", "stage": "Finish", "detail": "40/40 layers"}]},
+  {"type": "checklist", "heading": "Checks", "items": [
+    {"name": "Print finished without errors", "status": "ok", "proof": "Finished, no printer errors"},
+    {"name": "Bed clear before start", "status": "ok", "proof": "Camera check at 17:29"},
+    {"name": "Board stays put with a cable plugged in", "status": "pending", "proof": "Your plug test"}]},
+  {"type": "timelapse", "heading": "Timelapse", "frames": [
+    {"src": "media/frame-01.jpg", "label": "17:30 · 0%"}, {"src": "media/frame-02.jpg", "label": "17:32 · 10%"},
+    {"src": "media/frame-03.jpg", "label": "17:34 · 22%"}, {"src": "media/frame-04.jpg", "label": "17:36 · 35%"},
+    {"src": "media/frame-05.jpg", "label": "17:38 · 55%"}, {"src": "media/frame-06.jpg", "label": "17:40 · 75%"},
+    {"src": "media/frame-07.jpg", "label": "17:41 · 92%"}, {"src": "media/frame-08.jpg", "label": "17:42 · 100%"}]},
+  {"type": "before-after", "heading": "Before and after", "compare": true,
+   "before": {"src": "media/frame-01.jpg", "caption": "Before · 17:30"}, "after": {"src": "media/done.jpg", "caption": "After · 17:42"}},
+  {"type": "gallery", "heading": "Gallery", "items": [
+    {"src": "media/design-a.jpg", "caption": "Design: stops behind the board"},
+    {"src": "media/design-b.jpg", "caption": "Design: the test tray"},
+    {"src": "media/frame-04.jpg", "caption": "17:36 · 35%"},
+    {"src": "media/done.jpg", "caption": "Done · 17:42"}]},
+  {"type": "stl", "heading": "3D model", "src": "../capabilities/stl-viewer/test.stl", "height": 360},
+  {"type": "kv", "heading": "File and config", "data": {
+    "File": "models/test_tray_v9.gcode.3mf",
+    "Profile": "0.20 mm Standard · PLA Basic · Textured PEI plate",
+    "Plan report": "https://claude.ai/"}}
+ ]
+}

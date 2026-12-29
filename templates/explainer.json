@@ -1,0 +1,23 @@
+{
+ "template": "explainer",
+ "title": "How long prints take on the mini printer",
+ "search": "A plain-language explainer of how long small parts take on a desktop 3D printer. A person reads key numbers, a bar chart of print times per part, a line chart of progress over time and a table of what makes prints slower. Flat grey layout, light or dark. Also called a print time overview.",
+ "blocks": [
+  {"type": "title", "sub": "Most of the time goes into walls and warm-up, not the floor. Here is where the minutes go."},
+  {"type": "stats", "items": [
+    {"value": "6 min", "label": "warm-up and levelling"}, {"value": "13.6 min", "label": "test tray"}, {"value": "24.2 min", "label": "full box"}, {"value": "0.2 mm", "label": "layer height"}]},
+  {"type": "chart", "heading": "Print time per part", "kind": "bar", "unit": "min", "highlight": 2,
+   "labels": ["Cube", "Lid", "Tray", "Box v8", "Box v9", "Box v10"], "series": [{"name": "Minutes", "values": [6.5, 11, 13.6, 23.4, 23.4, 24.2]}],
+   "caption": "The tray is highlighted: the quickest way to test the USB end."},
+  {"type": "chart", "heading": "Progress over a print", "kind": "line", "unit": "%",
+   "labels": ["0", "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22"],
+   "series": [{"name": "Box v8", "values": [0, 3, 22, 22, 30, 41, 52, 63, 74, 85, 93, 100]}, {"name": "Slicer estimate", "values": [0, 9, 18, 27, 36, 45, 54, 63, 72, 81, 90, 100], "color": "mute", "dashed": true}]},
+  {"type": "callout", "title": "Why the start looks slow", "text": "The first six minutes are heating, wiping and levelling. The progress number jumps once printing starts."},
+  {"type": "table", "heading": "What makes a print slower", "columns": ["Setting", "Effect", "When to change it"], "rows": [
+    ["Layer height", "0.12 mm takes about 1.6 times as long as 0.2 mm", "Only for fine details"],
+    ["Supports", "Adds 10–40 %", "Overhangs past 50°"],
+    ["Ironing", "Adds a slow pass on top surfaces", "Smooth tops that people touch"]]},
+  {"type": "gallery", "heading": "Pictures", "columns": 2, "items": [
+    {"src": "media/frame-04.jpg", "caption": "Halfway: walls going up"}, {"src": "media/done.jpg", "caption": "Done"}]}
+ ]
+}

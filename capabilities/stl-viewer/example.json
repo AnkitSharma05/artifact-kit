@@ -1,0 +1,9 @@
+{
+  "template": "explainer",
+  "title": "Test tray in 3D",
+  "search": "An interactive 3D view of a small test tray for a 3D printer. A person drags to turn the model and zooms in to look at the stops and walls. Flat grey layout, light or dark. Also called an STL viewer or model preview.",
+  "blocks": [
+    {"type": "title", "sub": "Drag to turn the tray, scroll or pinch to zoom. Double-click to fit it again."},
+    {"type": "stl", "heading": "The model", "src": "test.stl", "caption": "Floor, two walls and two stops. Sizes in mm."}
+  ]
+}

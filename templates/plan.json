@@ -1,0 +1,29 @@
+{
+ "template": "plan",
+ "title": "Plan: print the test tray before the full box",
+ "search": "A plan and decision page for a small 3D-printing project. A person reads the decision, compares three options in a table, follows the numbered steps and sees which questions are still open. Flat layout with tables and steps, light or dark. Also called a decision record.",
+ "blocks": [
+  {"type": "title", "sub": "We test the USB end on its own first. It takes 14 minutes instead of 24 and tells us the same thing.",
+   "verdict": "Decision: print the test tray first", "status": "ok", "meta": ["Decided 2026-12-20"]},
+  {"type": "callout", "tone": "accent", "title": "What you do", "text": "Plug the cable in and out five times. If the board stays put, say \"go\" and the full box prints."},
+  {"type": "table", "heading": "Options we compared", "columns": ["Option", "Time", "Filament", "What we learn"], "rows": [
+    [{"text": "Test tray", "tag": "Chosen", "tone": "fill"}, "13.6 min", "2.31 g", "Whether the board stays put. Nothing else changes."],
+    ["Full box", "24.2 min", "5.80 g", "Same answer, plus the lid fit we already know."],
+    ["Skip the test", "0 min", "0 g", "Nothing; a failed box costs 24 min."]]},
+  {"type": "stats", "heading": "What it saves", "items": [
+    {"value": "10.6 min", "label": "printer time per try"}, {"value": "3.5 g", "label": "filament per try"}, {"value": "1", "label": "file to change if it fails"}]},
+  {"type": "steps", "heading": "Steps", "items": [
+    {"title": "Slice the tray", "text": "Same profile as v9.", "done": true},
+    {"title": "Print the tray", "text": "About 14 minutes."},
+    {"title": "Plug test", "text": "Five times in and out."},
+    {"title": "Print the full box", "text": "Only if the tray passes."}]},
+  {"type": "checklist", "heading": "Still open", "items": [
+    {"name": "Lid v7 still closes over the new guides", "status": "pending", "proof": "Check after the full box"},
+    {"name": "Guides leave room for the wires", "status": "pending", "proof": "1 mm measured on the model"},
+    {"name": "Old stops removed", "status": "ok", "proof": "Checked in the model"}]},
+  {"type": "timeline", "heading": "When", "items": [
+    {"time": "Today", "stage": "Tray printed and tested", "now": true},
+    {"time": "Tomorrow", "stage": "Full box, if the tray passes"}]},
+  {"type": "links", "heading": "Related", "items": [{"text": "Design change explainer", "href": "design-change.html"}, {"text": "Print report", "href": "print-report.html"}]}
+ ]
+}

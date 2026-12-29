@@ -1,0 +1,6 @@
+.stl-view{background:var(--plane);padding:0}
+.stl canvas{width:100%;touch-action:none;cursor:grab}
+.stl canvas:active{cursor:grabbing}
+.stl .ctrl{margin:10px 0 0}
+.stl-info{flex:1 1 200px}
+@media(max-width:600px){.stl canvas{max-height:70vh}}
